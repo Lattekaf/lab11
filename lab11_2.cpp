@@ -1,7 +1,6 @@
 #include<iostream>
 #include<string>
-#include<cstdlib>
-#include<ctime>
+
 
 using namespace std;
 
@@ -9,27 +8,33 @@ string cardNames[] = {"","A","2","3","4","5","6","7","8","9","10","J","Q","K"};
 int cardScores[] = {0,1,2,3,4,5,6,7,8,9,10,10,10,10};
 
 int drawCard(void){
-    return rand() % 13 + 1;
+    return rand()%13 + 1;
 }
 
 int calScore(int x,int y,int z){
-    return (cardScores[x] + cardScores[y] + cardScores[z]) % 10;
+    int score_x = cardScores[x];
+    int score_y = cardScores[y];
+    int score_z = cardScores[z];
+    return (score_x + score_y + score_z)%10;
 }
 
 int findYugiAction(int s){
     if(s == 9) return 2;
     else if(s < 6) return 1;
     else{
-        if(rand() % 100 < 69) return 1;
-        else return 2;
+        if(rand()%100 <= 30) return 2;
+        else return 1;
     }
 }
 
 void checkWinner(int p, int y){
     cout << "\n---------------------------------\n";
-    if(p == y)     cout << "|             Draw!!!           |";
-    else if(p > y) cout << "|         Player wins!!!        |";
-    else           cout << "|          Yugi wins!!!         |";
+    if(p == y)
+        cout <<   "|             Draw!!!           |";
+    else if(p > y)
+        cout <<   "|         Player wins!!!        |";
+    else
+        cout <<   "|          Yugi wins!!!         |";
     cout << "\n---------------------------------\n";
 }
 
@@ -47,12 +52,6 @@ int main(){
     do{
         cout << "(1) Destiny draw (2) Stay, SELECT: ";
         cin >> playerAction;
-        if(cin.fail()){
-            if(cin.eof()) return 0;
-            cin.clear();
-            cin.ignore(1000,'\n');
-            playerAction = 0;
-        }
     }while(playerAction != 1 && playerAction != 2);
     if(playerAction == 1){
         playerCards[2] = drawCard();
